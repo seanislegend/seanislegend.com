@@ -114,6 +114,7 @@ const nextConfig: NextConfig = {
         return redirects;
     },
     experimental: {
+        agentUpgrade: 'security',
         serverComponentsHmrCache: true,
         turbopackFileSystemCacheForDev: true
     },
