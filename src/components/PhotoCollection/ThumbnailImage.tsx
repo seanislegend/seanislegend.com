@@ -14,6 +14,23 @@ interface Props extends ThumbnailPhoto {
     sizes?: string;
 }
 
+// landscape photos use the first class, portrait photos the second
+const photoRatios = [
+    {ratio: 3 / 2, classes: ['aspect-3/2', 'aspect-2/3']},
+    {ratio: 4 / 3, classes: ['aspect-4/3', 'aspect-3/4']},
+    {ratio: 5 / 4, classes: ['aspect-5/4', 'aspect-4/5']}
+];
+
+// the supported ratio closest to the photo's own, or 3:2 if none are close
+const getPhotoRatio = (width: number, height: number) => {
+    const ratio = Math.max(width, height) / Math.min(width, height);
+    const closest = photoRatios.reduce((a, b) =>
+        Math.abs(b.ratio - ratio) < Math.abs(a.ratio - ratio) ? b : a
+    );
+
+    return Math.abs(closest.ratio - ratio) < 0.1 ? closest : photoRatios[0];
+};
+
 const ThumbnailImage: React.FC<Props> = ({
     alt,
     base64,
@@ -31,8 +48,8 @@ const ThumbnailImage: React.FC<Props> = ({
     // calculate the scaling factor based on 12-column grid
     const imageHeight = columnSize ? Math.floor(height * (columnSize / 12)) : height;
     const imageWidth = columnSize ? Math.floor(width * (columnSize / 12)) : width;
-    const ratio = imageWidth / imageHeight;
-    const is43 = ratio >= 1 && Math.abs(ratio - 4 / 3) < 0.1;
+    const photoRatio = getPhotoRatio(width, height);
+    const isDefaultRatio = photoRatio === photoRatios[0];
     const derivedSizes =
         sizes ??
         (columnSize
@@ -45,10 +62,9 @@ const ThumbnailImage: React.FC<Props> = ({
                 'relative z-20 block min-h-[50px] overflow-hidden rounded-xs group-focus:outline-hidden',
                 {
                     'h-full': fill,
-                    'aspect-2/3': ratio < 1,
-                    'aspect-3/2': ratio >= 1 && !is43,
-                    'h-full bg-[#000] object-cover': !is43
+                    'h-full bg-[#000] object-cover': isDefaultRatio
                 },
+                photoRatio.classes[width >= height ? 0 : 1],
                 className
             )}
             id={id}
@@ -56,7 +72,7 @@ const ThumbnailImage: React.FC<Props> = ({
             <Image
                 alt={alt || ''}
                 blurDataURL={base64 || ''}
-                className="w-full"
+                className={clsx('w-full', {'h-full object-cover': !isDefaultRatio})}
                 data-testid="photo-image"
                 fill={fill}
                 placeholder={base64 ? 'blur' : 'empty'}
