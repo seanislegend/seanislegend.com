@@ -328,6 +328,14 @@ export const layouts: Record<string, PhotoBlock[]> = {
         {layout: 'Spacer'},
         {layout: 'ThreeInARow', photos: [12, 16, 11]}
     ],
+    'macintosh-ales-stoke-newington-black-country-ales': [
+        {layout: 'ThreeInARow', photos: [10, 11, 8]},
+        {layout: 'TwoInARow', photos: [13, 0]},
+        {layout: 'Spacer'},
+        {layout: 'TwoPortraitOneLandscapeWithPadding', photos: [6, 14, 7]},
+        {layout: 'Spacer'},
+        {layout: 'FourInARow', photos: [4, 1, 2, 3]}
+    ],
     porto: [
         {layout: 'LandscapeOneBigTwoMedium', photos: [3, 2, 0], props: {reverse: true}},
         {layout: 'TwoInARowWithPadding', photos: [4, 5]},
