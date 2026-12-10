@@ -442,3 +442,80 @@ export const getAllPhotoIdsForLayout = (id: string) => {
 
     return layoutPhotoIds;
 };
+
+// photos on tag pages are named by slug, as their order changes with tagging and ranking
+export type TagLayoutBlock = Omit<PhotoBlock, 'photos'> & {photos?: string[]};
+
+export const tagLayouts: Record<string, TagLayoutBlock[]> = {
+    'pub-and-bar-photography': [
+        {
+            layout: 'ThreeInARow',
+            photos: ['exterior', 'kays-bar', 'exterior-pub-front']
+        },
+        {
+            layout: 'ThreeInARow',
+            photos: [
+                'the-red-herring-exterior-3',
+                'woodshedding-taproom-pints',
+                'butchers-taproom-exterior'
+            ]
+        },
+        {layout: 'Spacer'},
+        {
+            layout: 'LandscapeOneBigTwoMedium',
+            photos: ['pint-on-the-bar', 'guinness-box', 'auld-shillelagh-guinness'],
+            props: {reverse: true}
+        },
+        {layout: 'Spacer'},
+        {
+            layout: 'ThreeInARow',
+            photos: [
+                'berwick-street-pub-lunch',
+                'malt-house-taproom',
+                'macintosh-ales-in-the-summer'
+            ]
+        },
+        {layout: 'Spacer'},
+        {
+            layout: 'LandscapeOneBigTwoMedium',
+            photos: ['paddy-and-pals', 'pembury-tavern-porter', 'pint-on-the-shelf']
+        },
+        {layout: 'Spacer'},
+        {
+            layout: 'ThreeInARow',
+            photos: ['beak-badge', 'a-pint-of-lager', 'garrett-oliver-pouring-a-strong-dark-mild']
+        },
+        {layout: 'Spacer'},
+        {
+            layout: 'ThreeInARow',
+            photos: ['interior-upstairs', 'the-lord-nelson', 'kings-head-courtyard-2']
+        },
+        {layout: 'Spacer'},
+        {
+            layout: 'TwoInARow',
+            photos: ['customers-in-fox-and-goose-pub', 'newspapers-and-catchups-2']
+        },
+        {
+            layout: 'OnePortraitTwoTopAndBottomLandscape',
+            photos: ['lager-pint', 'garrett-oliver-pouring-a-strong-dark-mild', 'will-pouring-pint']
+        },
+        {layout: 'Spacer'},
+        {
+            layout: 'OnePortraitTwoLandscape',
+            photos: ['pouring-a-pilsner', 'hviids-vinstue', 'will-pouring-pint']
+        },
+        {layout: 'Spacer'},
+        {
+            layout: 'ThreeInARow',
+            photos: ['pouring-pilsners', 'stained-glass', 'pub-cat']
+        },
+        {
+            layout: 'ThreeInARow',
+            photos: [
+                'pint-fox-and-goose-pub',
+                'taplist-vocation-taproom',
+                'blackfriars-tavern-exterior-lacons-sign'
+            ]
+        }
+    ]
+};

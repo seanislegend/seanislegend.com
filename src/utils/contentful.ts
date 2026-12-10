@@ -777,7 +777,7 @@ export const fetchAllPhotosForTag = async (tag: string) => {
                 base64
                 thumbnail: photo {
                     height  
-                    url(transform: {format: WEBP, width: 800})
+                    url(transform: {format: WEBP, width: 1600})
                     width
                 }
                 linkedFrom {

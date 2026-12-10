@@ -43,7 +43,7 @@ const DynamicPage: React.FC<Props> = async ({params}) => {
             return (
                 <>
                     <script {...jsonLdScriptProps(tagBreadcrumbJsonLd)} />
-                    <TagPage tagSlug={tag.slug} />
+                    <TagPage pageSlug={allParams.dynamicPage} tagSlug={tag.slug} />
                 </>
             );
         }
