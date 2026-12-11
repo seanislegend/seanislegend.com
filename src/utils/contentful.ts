@@ -1,5 +1,5 @@
-import {cacheLife, cacheTag} from 'next/cache';
 import {cache} from 'react';
+import {cacheLife, cacheTag} from 'next/cache';
 
 export const fetchContent = cache(async (query: string, preview: boolean = false) => {
     try {
@@ -612,7 +612,7 @@ export const fetchCollectionsForSitemap = async () => {
     cacheLife('days');
 
     const query = `query {
-        collectionCollection(where: {category_not: ""}, limit: 35) {
+        collectionCollection(where: {category_not: ""}, limit: 50) {
             items {
                 title
                 slug
