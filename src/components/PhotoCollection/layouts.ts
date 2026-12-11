@@ -249,8 +249,8 @@ export const layouts: Record<string, PhotoBlock[]> = {
         {layout: 'FourInARow', photos: [2, 11, 18, 4]}
     ],
     home: [
-        {layout: 'GreenHopFeaturedOneLandScapeTwoPortrait', photos: [56, 8, 28]},
-        {layout: 'FourInARow', photos: [48, 51, 6, 60], props: {className: 'hidden md:grid'}},
+        {layout: 'GreenHopFeaturedOneLandScapeTwoPortrait', photos: [56, 8, 62]},
+        {layout: 'FourInARow', photos: [61, 51, 6, 60], props: {className: 'hidden md:grid'}},
         {layout: 'Spacer'},
         {layout: 'LandscapeTwoBigFourSmall', photos: [46, 58, 57, 11, 52, 26]},
         {layout: 'Spacer'},
