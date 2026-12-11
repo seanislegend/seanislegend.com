@@ -62,7 +62,8 @@ const ThumbnailImage: React.FC<Props> = ({
                 'relative z-20 block min-h-[50px] overflow-hidden rounded-xs group-focus:outline-hidden',
                 {
                     'h-full': fill,
-                    'h-full bg-[#000] object-cover': isDefaultRatio
+                    'h-full bg-[#000] object-cover': isDefaultRatio,
+                    'flex items-center justify-center': !isDefaultRatio
                 },
                 photoRatio.classes[width >= height ? 0 : 1],
                 className
@@ -72,7 +73,10 @@ const ThumbnailImage: React.FC<Props> = ({
             <Image
                 alt={alt || ''}
                 blurDataURL={base64 || ''}
-                className={clsx('w-full', {'h-full object-cover': !isDefaultRatio})}
+                className={clsx({
+                    'h-full w-auto max-w-none object-contain object-center': !isDefaultRatio,
+                    'w-full': isDefaultRatio
+                })}
                 data-testid="photo-image"
                 fill={fill}
                 placeholder={base64 ? 'blur' : 'empty'}
