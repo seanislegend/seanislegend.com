@@ -481,13 +481,13 @@ const OnePortraitTwoTopAndBottomLandscape: React.FC<PhotoBlockComponent> = ({
     photos
 }) => (
     <Grid className="mx-auto">
-        <Column className="top-site-header sticky order-1 col-span-6 md:order-1 md:col-span-4">
+        <Column className="top-site-header sticky order-1 col-span-6 h-auto! md:order-1 md:col-span-4">
             <PhotoSlot blockPhotos={photos} index={0} columnSize={4} {...photoSlotProps} />
         </Column>
         <Column className="order-2 col-span-12 md:order-1 md:col-span-4">
             <PhotoSlot blockPhotos={photos} index={1} columnSize={4} {...photoSlotProps} />
         </Column>
-        <Column className="order-1 col-span-6 self-end md:order-1 md:col-span-4">
+        <Column className="order-1 col-span-6 h-auto! self-end md:order-1 md:col-span-4">
             <PhotoSlot blockPhotos={photos} index={2} columnSize={4} {...photoSlotProps} />
         </Column>
     </Grid>

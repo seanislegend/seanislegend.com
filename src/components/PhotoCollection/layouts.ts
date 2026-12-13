@@ -13,6 +13,26 @@ export const layouts: Record<string, PhotoBlock[]> = {
         {layout: 'FourInARow', photos: [6, 7, 8, 9]},
         {layout: 'ThreeInARow', photos: [3, 4, 5]}
     ],
+    'capreolus-distillery-eau-de-vie': [
+        {layout: 'LandscapeTwoBigFourSmall', photos: [31, 14, 19, 9, 29, 18]},
+        {layout: 'Spacer'},
+        {layout: 'ThreeInARow', photos: [10, 34, 0]},
+        {layout: 'Spacer'},
+        {layout: 'OnePortraitTwoLandscape', photos: [5, 8, 3]},
+        {layout: 'Spacer'},
+        {layout: 'OnePortraitTwoLandscape', photos: [16, 32, 30]},
+        {layout: 'Spacer'},
+        {layout: 'LandscapeOneBigTwoMedium', photos: [20, 26, 25], props: {reverse: true}},
+        {layout: 'Spacer'},
+        {layout: 'LandscapeOneBigTwoMedium', photos: [7, 2, 21]},
+        {layout: 'ThreeInARow', photos: [22, 39, 27]},
+        {layout: 'Spacer'},
+        {layout: 'ThreeInARow', photos: [13, 37, 11]},
+        {layout: 'Spacer'},
+        {layout: 'OnePortraitTwoTopAndBottomLandscape', photos: [6, 15, 33]},
+        {layout: 'Spacer'},
+        {layout: 'LandscapeOneBigTwoMedium', photos: [24, 4, 23]}
+    ],
     'cask-ale-culture-the-fat-cat': [
         {layout: 'LandscapeTwoBigFourSmall', photos: [3, 0, 38, 15, 29, 5]},
         {layout: 'Spacer'},
@@ -49,6 +69,7 @@ export const layouts: Record<string, PhotoBlock[]> = {
     ],
     'hebden-bridge-craft-beer': [
         {layout: 'TwoInARow', photos: [63, 17]},
+        {layout: 'Spacer'},
         {layout: 'LandscapeTwoBigFourSmall', photos: [0, 61, 27, 8, 4, 46]},
         {layout: 'Spacer'},
         {layout: 'OnePortraitTwoTopAndBottomLandscape', photos: [34, 65, 67]},
@@ -67,6 +88,7 @@ export const layouts: Record<string, PhotoBlock[]> = {
             layout: 'OnePortraitOneLandscapeMediumFourLandscapeSmall',
             photos: [35, 24, 51, 2, 70, 16]
         },
+        {layout: 'Spacer'},
         {layout: 'TwoInARow', photos: [42, 13]},
         {layout: 'ContentSection', sections: [1]}
     ],
@@ -376,11 +398,12 @@ export const layouts: Record<string, PhotoBlock[]> = {
         {layout: 'ThreeInARow', photos: [10, 30, 7]},
         {layout: 'ThreeInARow', photos: [12, 34, 25]},
         {layout: 'Spacer'},
+        {layout: 'LandscapeOneBigTwoMedium', photos: [36, 32, 28]},
+        {layout: 'FourInARow', photos: [1, 8, 17, 23]},
+        {layout: 'Spacer'},
         {layout: 'OnePortraitTwoTopAndBottomLandscape', photos: [38, 37, 39]},
         {layout: 'Spacer'},
-        {layout: 'ThreeInARow', photos: [36, 32, 28]},
-        {layout: 'FourInARow', photos: [1, 8, 17, 23]},
-        {layout: 'ContentSection', sections: [0]},
+        // {layout: 'ContentSection', sections: [0]},
         {layout: 'LandscapeTwoBigFourSmall', photos: [22, 19, 31, 5, 29, 24]},
         {layout: 'Spacer'},
         {layout: 'ThreeInARow', photos: [26, 14, 35]},
