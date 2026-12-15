@@ -270,6 +270,24 @@ export const layouts: Record<string, PhotoBlock[]> = {
         {layout: 'TwoInARowWithPadding', photos: [20, 24]},
         {layout: 'FourInARow', photos: [2, 11, 18, 4]}
     ],
+    'forty-hall-vineyard-enfield-london': [
+        {layout: 'LandscapeOneBigTwoMedium', photos: [10, 16, 17]},
+        {layout: 'Spacer'},
+        {layout: 'ThreeInARowWithPadding', photos: [0, 18, 24]},
+        {layout: 'Spacer'},
+        {layout: 'ThreeInARow', photos: [8, 13, 14]},
+        {layout: 'Spacer'},
+        {layout: 'LandscapeOneBigTwoMedium', photos: [11, 7, 15]},
+        {layout: 'LandscapeOneBigTwoMedium', photos: [20, 21, 22], props: {reverse: true}},
+        {layout: 'Spacer'},
+        {layout: 'ThreeInARowWithPadding', photos: [27, 30, 28]},
+        {layout: 'Spacer'},
+        {layout: 'FourInARow', photos: [25, 26, 32, 12]},
+        {layout: 'Spacer'},
+        {layout: 'TwoInARowWithPadding', photos: [19, 23]},
+        {layout: 'Spacer'},
+        {layout: 'TwoPortraitOneLandscapeWithPadding', photos: [1, 6, 5, 2]}
+    ],
     home: [
         {layout: 'GreenHopFeaturedOneLandScapeTwoPortrait', photos: [56, 8, 62]},
         {layout: 'FourInARow', photos: [65, 51, 6, 60], props: {className: 'hidden md:grid'}},
