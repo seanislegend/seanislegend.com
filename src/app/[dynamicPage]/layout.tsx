@@ -44,11 +44,11 @@ const CollectionPageSharedLayout: React.FC<React.PropsWithChildren<Props>> = asy
             }
         }
     } else {
-        ctas.push({label: 'View work', url: '/commercial'});
-
         if (collection.ctaLabel && collection.ctaUrl) {
             ctas.push({label: collection.ctaLabel, url: collection.ctaUrl});
         }
+
+        ctas.push({label: 'View all work', url: '/commercial'});
     }
 
     const CustomHeader = photoCollectionHeaders[collection.customHeader];
