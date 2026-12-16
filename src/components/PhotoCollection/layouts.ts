@@ -465,16 +465,16 @@ export const layouts: Record<string, PhotoBlock[]> = {
         {layout: 'LandscapeTwoBigFourSmall', photos: [0, 1, 2, 3, 4, 5]},
         {layout: 'FourInARow', photos: [6, 8, 7, 9]}
     ],
-    'woodshedding-high-low-pressure-stout': [
+    'woodshedding-hi-low-stout': [
+        {layout: 'TwoInARow', photos: [17, 6]},
         {layout: 'TwoPortraitOneLandscapeWithPadding', photos: [5, 16, 7]},
-        {layout: 'Spacer'},
         {layout: 'ThreeInARow', photos: [8, 3, 15]},
         {layout: 'Spacer'},
         {layout: 'TwoInARow', photos: [2, 11]},
         {layout: 'Spacer'},
         {layout: 'LandscapeOneBigTwoMedium', photos: [0, 1, 9]},
         {layout: 'Spacer'},
-        {layout: 'TwoPortraitTwoLandscape', photos: [12, 10, 6, 4]}
+        {layout: 'TwoPortraitTwoLandscape', photos: [12, 10, 13, 4]}
     ]
 };
 
