@@ -89,6 +89,11 @@ const nextConfig: NextConfig = {
                 source: '/the-sutton-arms-pub-clerkenwell/:slug*',
                 destination: '/sutton-arms-pub-clerkenwell',
                 permanent: true
+            },
+            {
+                source: '/woodshedding-high-low-pressure-stout/:slug*',
+                destination: '/woodshedding-hi-low-stout',
+                permanent: true
             }
         ];
 
