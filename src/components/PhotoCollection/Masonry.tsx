@@ -10,7 +10,7 @@ interface Props {
 const PhotoMasonry: React.FC<Props> = ({items}) => (
     <div className="animate-in fade-in fill-mode-backwards mx-4 min-h-screen delay-100 duration-1000 md:mx-8">
         <Masonry
-            className="mx-auto grid w-full max-w-440"
+            className="mx-auto grid w-full max-w-440 [&_div,&_span,&>div]:h-auto!"
             data-testid="masonry"
             items={items}
             config={{

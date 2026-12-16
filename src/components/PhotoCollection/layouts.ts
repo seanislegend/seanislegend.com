@@ -157,30 +157,28 @@ export const layouts: Record<string, PhotoBlock[]> = {
         {layout: 'ThreeInARow', photos: [13, 15, 14]}
     ],
     'exploring-new-york': [
-        {layout: 'ThreeInARow', photos: [32, 23, 33]},
-        {layout: 'TwoInARow', photos: [40, 37]},
-        {layout: 'TwoInARow', photos: [51, 52]},
+        {layout: 'ThreeInARow', photos: [38, 29, 39]},
+        {layout: 'TwoInARow', photos: [46, 43]},
+        {layout: 'TwoInARow', photos: [57, 58]},
         {layout: 'Spacer'},
-        {layout: 'ThreeInARow', photos: [41, 56, 43]},
-        {layout: 'ThreeInARow', photos: [0, 15, 1]},
+        {layout: 'ThreeInARow', photos: [47, 62, 49]},
+        {layout: 'ThreeInARow', photos: [0, 20, 1]},
         {layout: 'Spacer'},
-        {layout: 'FourInARow', photos: [11, 9, 22, 59]},
+        {layout: 'FourInARow', photos: [13, 11, 27, 65]},
         {layout: 'Spacer'},
-        {layout: 'TwoInARow', photos: [24, 25]},
-        {layout: 'ThreeInARow', photos: [48, 50, 53]},
-        {layout: 'FourInARow', photos: [44, 47, 45, 42]},
+        {layout: 'TwoInARow', photos: [30, 31]},
+        {layout: 'ThreeInARow', photos: [54, 56, 59]},
+        {layout: 'FourInARow', photos: [50, 53, 51, 48]},
         {layout: 'Spacer'},
-        {layout: 'ThreeInARow', photos: [4, 5, 20]},
-        {layout: 'FourInARow', photos: [26, 28, 29, 55]},
-        {layout: 'LandscapeTwoBigFourSmall', photos: [6, 8, 2, 3, 16, 13]},
+        {layout: 'ThreeInARow', photos: [5, 6, 25]},
+        {layout: 'FourInARow', photos: [32, 34, 35, 61]},
+        {layout: 'LandscapeTwoBigFourSmall', photos: [7, 10, 2, 3, 21, 15]},
         {layout: 'Spacer'},
-        {layout: 'FourInARow', photos: [54, 36, 34, 31]},
-        {layout: 'ThreeInARow', photos: [39, 38, 42]},
-        {layout: 'SixInARow', photos: [61, 60, 57, 14, 17, 19]}
+        {layout: 'FourInARow', photos: [60, 42, 40, 37]},
+        {layout: 'ThreeInARow', photos: [45, 44, 48]},
+        {layout: 'SixInARow', photos: [67, 66, 63, 17, 22, 24]}
     ],
-    'good-beer-hunting-b-roll': [
-        {layout: 'LandscapeTwoBigTwoMediumFourSmall', photos: [7, 1, 2, 8, 4, 5, 0, 3]}
-    ],
+    'good-beer-hunting-b-roll': [{layout: 'LandscapeTwoBigFourSmall', photos: [1, 2, 3, 4, 8, 5]}],
     'green-hop-beer': [
         {
             theme: 'olive-green',
@@ -294,7 +292,7 @@ export const layouts: Record<string, PhotoBlock[]> = {
         {layout: 'Spacer'},
         {layout: 'LandscapeTwoBigFourSmall', photos: [46, 58, 11, 63, 52, 26]},
         {layout: 'Spacer'},
-        {layout: 'ThreeInARow', photos: [59, 54, 31]},
+        {layout: 'TwoInARow', photos: [66, 31]},
         {layout: 'FourInARow', photos: [53, 2, 45, 10]},
         {layout: 'Spacer'},
         {layout: 'LandscapeTwoBigFourSmall', photos: [29, 16, 22, 13, 3, 0]}

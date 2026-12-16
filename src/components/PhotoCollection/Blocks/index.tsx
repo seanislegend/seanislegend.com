@@ -383,7 +383,7 @@ const OnePortraitTwoLandscape: React.FC<PhotoBlockComponent> = ({
     <Grid>
         {reverse ? (
             <>
-                <Column className="md:col-span- col-span-12 h-full">
+                <Column className="col-span-12 h-full md:col-span-6">
                     <div className="flex h-full flex-col justify-between gap-2 md:gap-0 [&_span]:h-auto!">
                         <PhotoSlot
                             blockPhotos={photos}
@@ -602,19 +602,19 @@ const TwoPortraitOneLandscapeWithPadding: React.FC<PhotoBlockComponent> = ({
                         />
                     </div>
                 </Column>
-                <Column className="col-span-6 flex h-full items-center md:col-span-3">
+                <Column className="col-span-6 flex h-full items-center md:col-span-3 [&_div,&_span,&_a]:h-auto!">
                     <PhotoSlot blockPhotos={photos} index={0} columnSize={3} {...photoSlotProps} />
                 </Column>
-                <Column className="col-span-6 flex h-full items-center md:col-span-3">
+                <Column className="col-span-6 flex h-full items-center md:col-span-3 [&_div,&_span,&_a]:h-auto!">
                     <PhotoSlot blockPhotos={photos} index={1} columnSize={3} {...photoSlotProps} />
                 </Column>
             </>
         ) : (
             <>
-                <Column className="col-span-6 flex h-full items-center md:col-span-3">
+                <Column className="col-span-6 flex h-full items-center md:col-span-3 [&_div,&_span,&_a]:h-auto!">
                     <PhotoSlot blockPhotos={photos} index={0} columnSize={3} {...photoSlotProps} />
                 </Column>
-                <Column className="col-span-6 flex h-full items-center md:col-span-3">
+                <Column className="col-span-6 flex h-full items-center md:col-span-3 [&_div,&_span,&_a]:h-auto!">
                     <PhotoSlot blockPhotos={photos} index={1} columnSize={3} {...photoSlotProps} />
                 </Column>
                 <Column className="col-span-12 flex h-full md:col-span-6">
