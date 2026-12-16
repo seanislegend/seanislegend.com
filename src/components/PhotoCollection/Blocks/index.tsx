@@ -383,8 +383,8 @@ const OnePortraitTwoLandscape: React.FC<PhotoBlockComponent> = ({
     <Grid>
         {reverse ? (
             <>
-                <Column className="col-span-12 h-full md:col-span-6">
-                    <div className="flex h-full flex-col justify-between gap-2 md:gap-0">
+                <Column className="md:col-span- col-span-12 h-full">
+                    <div className="flex h-full flex-col justify-between gap-2 md:gap-0 [&_span]:h-auto!">
                         <PhotoSlot
                             blockPhotos={photos}
                             index={1}
@@ -409,7 +409,7 @@ const OnePortraitTwoLandscape: React.FC<PhotoBlockComponent> = ({
                     <PhotoSlot blockPhotos={photos} index={0} columnSize={6} {...photoSlotProps} />
                 </Column>
                 <Column className="col-span-12 h-full md:col-span-6">
-                    <div className="flex h-full flex-col justify-between gap-2 md:gap-0">
+                    <div className="flex h-full flex-col justify-between gap-2 md:gap-0 [&_span]:h-auto!">
                         <PhotoSlot
                             blockPhotos={photos}
                             index={1}
