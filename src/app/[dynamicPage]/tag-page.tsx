@@ -1,3 +1,4 @@
+import PhotoCollectionAdminTools from '@/components/PhotoCollection/AdminTools';
 import {ContentSection} from '@/components/PhotoCollection/Blocks';
 import PhotoMasonry from '@/components/PhotoCollection/Masonry';
 import MorePhotos from '@/components/PhotoCollection/MorePhotos';
@@ -45,6 +46,13 @@ const TagPage: React.FC<Props> = async ({pageSlug, tagSlug}) => {
                 {!layout && contentSection && <ContentSection {...contentSection} />}
                 {allTags?.length > 0 && <AllTagsList items={allTags} />}
             </Container>
+            {layout && process.env.NEXT_PUBLIC_ADMIN_TOOLS === '1' && (
+                <PhotoCollectionAdminTools
+                    keyBy="slug"
+                    layout={layout}
+                    photos={photos as Photo[]}
+                />
+            )}
         </>
     );
 };

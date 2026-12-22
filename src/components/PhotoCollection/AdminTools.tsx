@@ -4,51 +4,67 @@ import {useEffect, useMemo, useState} from 'react';
 import clsx from 'clsx';
 import Image from 'next/image';
 import Button from '@/components/Button';
-import {layouts} from '@/components/PhotoCollection/layouts';
 
 type SortOption = 'index' | 'title';
 type PhotoFilter = 'all' | 'used' | 'unused';
+type LayoutKey = number | string;
 
-interface Props {
-    collection: PhotoCollection;
+interface LayoutBlockLike {
+    items?: {photos?: LayoutKey[]}[];
+    photos?: LayoutKey[];
+    theme?: string;
 }
 
-const PhotosCollectionAdminTools: React.FC<Props> = ({collection}) => {
+interface Props {
+    // collection layouts reference photos by index, tag layouts by slug
+    keyBy?: 'index' | 'slug';
+    layout?: LayoutBlockLike[];
+    photos: Photo[];
+}
+
+const PhotosCollectionAdminTools: React.FC<Props> = ({keyBy = 'index', layout, photos}) => {
     const [isActive, setIsActive] = useState(false);
     const [sortBy, setSortBy] = useState<SortOption>('index');
     const [filterText, setFilterText] = useState('');
     const [photoFilter, setPhotoFilter] = useState<PhotoFilter>('all');
+    const [copied, setCopied] = useState<LayoutKey | null>(null);
 
-    const layout = layouts?.[collection.slug];
+    const usedKeys = useMemo(() => {
+        return new Set<LayoutKey>(
+            layout?.flatMap(item => {
+                return item.theme && item.items
+                    ? item.items.flatMap(themeItem => themeItem.photos || [])
+                    : item.photos || [];
+            }) || []
+        );
+    }, [layout]);
 
-    const photos = useMemo(
-        () => collection?.photosCollection?.items || [],
-        [collection?.photosCollection?.items]
-    );
+    const keyOf = (photo: Photo, index: number): LayoutKey =>
+        keyBy === 'slug' ? photo.slug : index;
+
+    const copyKey = (key: LayoutKey) => {
+        navigator.clipboard?.writeText(String(key));
+        setCopied(key);
+    };
 
     // sort and filter photos based on current options
     const sortedPhotos = useMemo(() => {
         let filtered = photos;
 
-        // filter by title if filter text is provided
-        if (filterText.trim()) {
-            filtered = photos.filter(photo =>
-                photo.title.toLowerCase().includes(filterText.toLowerCase())
+        // filter by title or slug if filter text is provided
+        const query = filterText.trim().toLowerCase();
+        if (query) {
+            filtered = photos.filter(
+                photo =>
+                    photo.title.toLowerCase().includes(query) ||
+                    photo.slug?.toLowerCase().includes(query)
             );
         }
 
         // filter by photo usage
         if (photoFilter !== 'all') {
-            const usedPhotoIndices =
-                layout?.flatMap(item => {
-                    if (item.theme && item.items) {
-                        return item.items.flatMap(themeItem => themeItem.photos || []);
-                    }
-                    return item.photos || [];
-                }) || [];
-
-            filtered = filtered.filter((photo, index) => {
-                const isUsed = usedPhotoIndices.includes(index);
+            filtered = filtered.filter(photo => {
+                const isUsed = usedKeys.has(keyBy === 'slug' ? photo.slug : photos.indexOf(photo));
                 return photoFilter === 'used' ? isUsed : !isUsed;
             });
         }
@@ -58,14 +74,7 @@ const PhotosCollectionAdminTools: React.FC<Props> = ({collection}) => {
             return [...filtered].sort((a, b) => a.title.localeCompare(b.title));
         }
         return filtered; // default to index order
-    }, [photos, sortBy, filterText, photoFilter, layout]);
-
-    const usedPhotos = layout?.flatMap(item => {
-        if (item.theme && item.items) {
-            return item.items.flatMap(themeItem => themeItem.photos || []);
-        }
-        return item.photos || [];
-    });
+    }, [photos, sortBy, filterText, photoFilter, usedKeys, keyBy]);
 
     useEffect(() => {
         const handleKeyDown = (event: KeyboardEvent) => {
@@ -101,7 +110,7 @@ const PhotosCollectionAdminTools: React.FC<Props> = ({collection}) => {
                             <input
                                 className="rounded border border-white/20 bg-black/40 px-2 py-1 text-sm text-white placeholder-white/60 focus:border-white focus:outline-none"
                                 onChange={e => setFilterText(e.target.value)}
-                                placeholder="Search titles..."
+                                placeholder="Search titles or slugs..."
                                 type="search"
                                 value={filterText}
                             />
@@ -151,30 +160,34 @@ const PhotosCollectionAdminTools: React.FC<Props> = ({collection}) => {
             </div>
             {isActive && (
                 <div className="grid w-full grid-cols-12 gap-4 py-4">
-                    {sortedPhotos.map((photo, sortedIndex) => {
-                        const originalIndex = photos.findIndex(p => p.sys?.id === photo.sys?.id);
+                    {sortedPhotos.map(photo => {
+                        const originalIndex = photos.indexOf(photo);
+                        const key = keyOf(photo, originalIndex);
 
                         return (
-                            <div
+                            <button
                                 key={`${photo.sys?.id} - ${originalIndex}`}
-                                className="relative col-span-1"
+                                className="relative col-span-1 cursor-copy text-left"
+                                onClick={() => copyKey(key)}
+                                title={`Copy ${key}`}
+                                type="button"
                             >
                                 <Image
                                     alt={photo.title}
                                     className={clsx({
-                                        'opacity-30': usedPhotos?.includes(originalIndex)
+                                        'opacity-30': usedKeys.has(key)
                                     })}
                                     height={200}
                                     width={200}
                                     src={photo.thumbnail.url}
                                 />
                                 <div className="absolute top-2 left-2 bg-black/60 p-1">
-                                    {originalIndex}
+                                    {copied === key ? 'Copied' : originalIndex}
                                 </div>
-                                <div className="absolute right-2 bottom-2 left-2 bg-black/60 p-1 text-xs">
-                                    {photo.title}
+                                <div className="absolute right-2 bottom-2 left-2 bg-black/60 p-1 text-xs break-all">
+                                    {keyBy === 'slug' ? photo.slug : photo.title}
                                 </div>
-                            </div>
+                            </button>
                         );
                     })}
                 </div>

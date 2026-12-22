@@ -2,6 +2,7 @@ import type {Metadata} from 'next';
 import {draftMode} from 'next/headers';
 import {notFound} from 'next/navigation';
 import PhotosCollectionAdminTools from '@/components/PhotoCollection/AdminTools';
+import {layouts} from '@/components/PhotoCollection/layouts';
 import config from '@/utils/config';
 import {fetchCollection} from '@/utils/contentful';
 import {
@@ -41,7 +42,10 @@ const GreenHopPage = async () => {
                 <Sections />
             </ContextWrapper>
             {process.env.NEXT_PUBLIC_ADMIN_TOOLS === '1' && (
-                <PhotosCollectionAdminTools collection={collection} />
+                <PhotosCollectionAdminTools
+                    layout={layouts[collection.slug]}
+                    photos={collection?.photosCollection?.items || []}
+                />
             )}
         </Layout>
     );
