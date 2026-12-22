@@ -17,7 +17,7 @@ const Grid: React.FC<React.PropsWithChildren<Props>> = ({
     <div
         className={clsx([
             'mx-auto grid h-full w-full max-w-440 place-items-start',
-            '[&>div_img]:h-full [&>div_span:first-child]:h-full [&>div_span:first-child]:w-full [&>div,&>div>a:first-child]:h-full [&>div,&>div>a:first-child]:w-full',
+            '[&>div_img,&>div_span:first-child,&>div,&>div>a:first-child]:h-full [&>div_span:first-child,&>div,&>div>a:first-child]:w-full',
             gridGap || 'gap-2 md:gap-4 lg:gap-6',
             gridCols || 'grid-cols-12',
             className

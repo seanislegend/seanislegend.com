@@ -13,7 +13,7 @@ const MorePhotos: React.FC<Props> = ({photos}) => {
 
     if (!isOpen) {
         return (
-            <div className="mt-4 md:mt-8 lg:mt-12">
+            <div className="mt-4 px-4 md:mx-auto md:mt-8 md:max-w-360 md:px-8 lg:mt-12">
                 <Button
                     className="self-center"
                     onClick={() => setIsOpen(true)}

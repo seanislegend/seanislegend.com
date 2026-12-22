@@ -127,7 +127,7 @@ const LandscapeOneBigTwoMedium: React.FC<PhotoBlockComponent> = ({
         {reverse ? (
             <>
                 <Column className="col-span-12 h-full md:col-span-4">
-                    <div className="flex h-full flex-row justify-between gap-2 md:flex-col md:gap-4">
+                    <div className="flex h-full flex-row justify-between gap-2 md:flex-col md:gap-4 [&_div,&_span,&_a]:h-auto!">
                         <PhotoSlot
                             blockPhotos={photos}
                             index={0}
@@ -152,7 +152,7 @@ const LandscapeOneBigTwoMedium: React.FC<PhotoBlockComponent> = ({
                     <PhotoSlot blockPhotos={photos} index={0} columnSize={8} {...photoSlotProps} />
                 </Column>
                 <Column className="col-span-12 h-full md:col-span-4">
-                    <div className="flex h-full flex-row justify-between gap-2 md:flex-col md:gap-4">
+                    <div className="flex h-full flex-row justify-between gap-2 md:flex-col md:gap-4 [&_div,&_span,&_a]:h-auto!">
                         <PhotoSlot
                             blockPhotos={photos}
                             index={1}
