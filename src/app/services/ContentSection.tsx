@@ -57,17 +57,12 @@ const ContentSections: React.FC<Props> = ({anchorSuffix = '', ctaStyle = 'link',
                                 <PageHeaderButtonList ctas={ctas} />
                             </div>
                         )}
-                        <div className="mt-4 flex items-center gap-x-2">
+                        <div className="mt-4 flex items-center gap-x-2 lg:mt-8">
                             {ctaStyle === 'link' && (
                                 <Button
                                     href={`${section?.ctaUrl ?? '/contact'}?service=${section.title}`}
                                 >
-                                    Book a shoot
-                                </Button>
-                            )}
-                            {section.id && (
-                                <Button href={`/${section.id}-photography`} theme="secondary">
-                                    View more photos
+                                    Discuss your project
                                 </Button>
                             )}
                         </div>
