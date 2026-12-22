@@ -20,6 +20,9 @@ const MarkdownLink = (props: any) => (
     </a>
 );
 
+const getNodeText = (node: any): string =>
+    node?.type === 'text' ? node.value : (node?.children ?? []).map(getNodeText).join('');
+
 const Markdown: React.FC<Props> = ({allowLinks = true, children, className = ''}: Props) => (
     <div className={clsx([BASE_TEXT_CLASS, 'space-y-6', className])}>
         <ReactMarkdown
@@ -36,34 +39,20 @@ const Markdown: React.FC<Props> = ({allowLinks = true, children, className = ''}
                 h3: ({...props}) => <Heading3 {...props} />,
                 li: ({...props}) => <li {...props} className="list-disc" />,
                 blockquote: ({...props}) => {
-                    // to get the quote text we need to find it in contentful's blockquote format
-                    const element = props.node?.children.find(
-                        (child: any) => child.type === 'element'
-                    );
-                    if (!element) return null;
-
-                    const item =
-                        'children' in element
-                            ? element.children?.find(
-                                  (child: any) => child.type === 'text' && child.value
-                              )
-                            : null;
-
-                    // @ts-ignore
-                    const parts = item.value.split('|');
-                    if (parts.length !== 2) return null;
-
-                    const quote = parts[0];
-                    const author = parts[1];
+                    // quotes are written in contentful as "quote" or "quote | author"
+                    const parts = getNodeText(props.node).split('|');
+                    const author = parts.length > 1 ? parts.pop()?.trim() : null;
+                    const quote = parts.join('|').trim();
+                    if (!quote) return null;
 
                     return (
                         <figure className="border-accent border-l-4 py-4 pl-8">
                             <blockquote>
                                 <p className="text-xl/snug! text-pretty italic lg:text-2xl/snug! xl:text-3xl/snug!">
-                                    &ldquo;{quote.trim()}&rdquo;
+                                    &ldquo;{quote}&rdquo;
                                 </p>
                             </blockquote>
-                            <figcaption className="mt-4">&mdash; {author}</figcaption>
+                            {author && <figcaption className="mt-4">&mdash; {author}</figcaption>}
                         </figure>
                     );
                 }
