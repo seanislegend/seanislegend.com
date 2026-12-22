@@ -2,6 +2,7 @@ import Image from 'next/image';
 import gbhLogo from '@/../public/images/logos/good-beer-hunting.png';
 import pellicleLogoLight from '@/../public/images/logos/pellicle-light.png';
 import pellicleLogo from '@/../public/images/logos/pellicle.png';
+import slopLogoLight from '@/../public/images/logos/slop-light.png';
 import slopLogo from '@/../public/images/logos/slop.png';
 
 interface Props {
@@ -22,7 +23,7 @@ const PublishedWorkLogos: React.FC<Props> = ({theme = 'dark'}) => (
                 title="Good Beer Hunting"
             >
                 <Image
-                    className="h-18 w-auto"
+                    className="h-16 w-auto"
                     src={gbhLogo}
                     alt="Good Beer Hunting"
                     width={75}
@@ -37,7 +38,7 @@ const PublishedWorkLogos: React.FC<Props> = ({theme = 'dark'}) => (
                 title="Pellicle"
             >
                 <Image
-                    className="h-18 w-auto"
+                    className="h-16 w-auto"
                     src={theme === 'light' ? pellicleLogoLight : pellicleLogo}
                     alt="Pellicle"
                     width={168}
@@ -51,7 +52,13 @@ const PublishedWorkLogos: React.FC<Props> = ({theme = 'dark'}) => (
                 target="_blank"
                 title="Slop"
             >
-                <Image className="h-10 w-auto" src={slopLogo} alt="Slop" width={205} height={60} />
+                <Image
+                    className="h-8 w-auto"
+                    src={theme === 'light' ? slopLogo : slopLogoLight}
+                    alt="Slop"
+                    width={205}
+                    height={60}
+                />
             </a>
         </div>
     </div>

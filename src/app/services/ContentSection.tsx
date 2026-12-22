@@ -40,13 +40,6 @@ const ContentSections: React.FC<Props> = ({anchorSuffix = '', ctaStyle = 'link',
                         heading={
                             <>
                                 <Heading2>{section.title}</Heading2>
-                                {section.id && (
-                                    <span className="-mt-3 inline-block">
-                                        <TextLink href={`/${section.id}-photography`}>
-                                            View more photos
-                                        </TextLink>
-                                    </span>
-                                )}
                                 {section.title === 'Editorial photography' && (
                                     <>
                                         <PublishedWorkLogos theme="light" />
@@ -64,16 +57,20 @@ const ContentSections: React.FC<Props> = ({anchorSuffix = '', ctaStyle = 'link',
                                 <PageHeaderButtonList ctas={ctas} />
                             </div>
                         )}
-                        {ctaStyle === 'link' && (
-                            <div className="mt-4 flex items-center gap-x-2">
+                        <div className="mt-4 flex items-center gap-x-2">
+                            {ctaStyle === 'link' && (
                                 <Button
                                     href={`${section?.ctaUrl ?? '/contact'}?service=${section.title}`}
                                 >
-                                    {section?.ctaLabel ?? 'Discuss'} a{' '}
-                                    {section?.title?.toLowerCase()} shoot
-                                </Button>{' '}
-                            </div>
-                        )}
+                                    Book a shoot
+                                </Button>
+                            )}
+                            {section.id && (
+                                <Button href={`/${section.id}-photography`} theme="secondary">
+                                    View more photos
+                                </Button>
+                            )}
+                        </div>
                     </TitleTextGrid>
                 </div>
             );

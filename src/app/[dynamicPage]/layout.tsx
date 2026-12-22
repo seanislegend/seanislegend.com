@@ -1,5 +1,4 @@
 import {notFound} from 'next/navigation';
-import CollectionLinksCarouselWrapper from '@/components/CollectionLinksCarousel';
 import CollectionLinksCarousel from '@/components/CollectionLinksCarousel/Carousel';
 import DefaultLayout from '@/components/Layouts/Default';
 import photoCollectionHeaders from '@/components/PhotoCollection/Headers';
