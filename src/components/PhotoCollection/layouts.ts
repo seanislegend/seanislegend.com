@@ -791,5 +791,120 @@ export const tagLayouts: Record<string, TagLayoutBlock[]> = {
                 'distillery-equipment-4'
             ]
         }
+    ],
+    'street-photography': [
+        {layout: 'LandscapeOneBigTwoMedium', photos: ['paper-man', 'embrace', 'balaclava']},
+        {layout: 'ThreeInARow', photos: ['husband-applications', 'pointing-finger', 'bride']},
+        {layout: 'Spacer'},
+        {layout: 'FourInARow', photos: ['fish-and-chips', 'dug', 'curzon', 'bus-stop']},
+        {layout: 'Spacer'},
+        {
+            layout: 'ThreeInARow',
+            photos: ['new-york-city-2023-12', 'cookies', 'new-york-city-2023-19']
+        },
+        {layout: 'TwoInARow', photos: ['new-york-city-2023-34', 'new-york-city-2023-25']},
+        {layout: 'Spacer'},
+        {
+            layout: 'ThreeInARow',
+            photos: ['fatigue', 'england-at-euros-2024-final-25', 'look-up']
+        },
+        {
+            layout: 'TwoPortraitOneLandscapeWithPadding',
+            photos: ['pride-balloon', 'kill-the-bill', 'jubilee']
+        },
+        {
+            layout: 'ThreeInARow',
+            photos: ['cafe', 'london-2024-11', 'new-york-city-2023-1']
+        },
+        {layout: 'Spacer'},
+        {
+            layout: 'LandscapeTwoBigFourSmall',
+            photos: [
+                'england-at-euros-2024-final-12',
+                'england-at-euros-2024-final-2',
+                'england-at-euros-2024-final-20',
+                'england-at-euros-2024-final-4',
+                'england-at-euros-2024-final-22',
+                'england-at-euros-2024-final-23'
+            ]
+        },
+        {layout: 'Spacer'},
+        {layout: 'ThreeInARow', photos: ['weed', 'blade-runner', 'seeing-double']},
+        {layout: 'Spacer'},
+        {
+            layout: 'LandscapeOneBigTwoMedium',
+            photos: ['seeing-triple', 'macgyver', 'sprawl'],
+            props: {reverse: true}
+        },
+        {layout: 'Spacer'},
+        {layout: 'ThreeInARow', photos: ['jaisalmer-market', 'vegetables', 'bananas']},
+        {layout: 'Spacer'},
+        {
+            layout: 'FourInARow',
+            photos: ['london-2024-15', 'london-2024-3', 'london-2024-7', 'glove']
+        },
+
+        {layout: 'TwoInARow', photos: ['tube', 'hot-towel-shave']}
+    ],
+    'event-photography': [
+        {
+            layout: 'LandscapeOneBigTwoMedium',
+            photos: ['euros-celebrations', 'beer-tasting-7', 'uppers-and-downers']
+        },
+        {
+            layout: 'ThreeInARow',
+            photos: ['morris-dancers-5', 'home-brewers-tent-10', 'beer-tasting-6']
+        },
+        {layout: 'Spacer'},
+        {
+            layout: 'TwoPortraitOneLandscapeWithPadding',
+            photos: [
+                'garrett-oliver-pouring-a-strong-dark-mild',
+                'high-pour',
+                'low-pressure-stout-pour'
+            ]
+        },
+        {layout: 'Spacer'},
+        {
+            layout: 'ThreeInARow',
+            photos: [
+                'euros-2024-at-signature-brew-3',
+                'euros-2024-at-signature-brew-2',
+                'euros-2024-at-signature-brew'
+            ]
+        },
+        {layout: 'Spacer'},
+        {
+            layout: 'LandscapeOneBigTwoMedium',
+            photos: ['wbp-beers', 'wbp-picking-2', 'walthamstow-beer-project-hop-picking-6'],
+            props: {reverse: true}
+        },
+        {layout: 'Spacer'},
+        {
+            layout: 'TwoInARow',
+            photos: ['butchery-masterclass', 'thornbridge-garrett-oliver-kings-arms']
+        },
+        {layout: 'Spacer'},
+        {
+            layout: 'OnePortraitTwoLandscape',
+            photos: ['hands-on-the-bar', 'double-hands', 'thornbridge-strong-dark-mild']
+        },
+        {layout: 'Spacer'},
+        {
+            layout: 'LandscapeTwoBigFourSmall',
+            photos: [
+                'england-at-euros-2024-final-17',
+                'england-at-euros-2024-final-20',
+                'england-at-euros-2024-final-22',
+                'england-at-euros-2024-final-6',
+                'england-at-euros-2024-final-24',
+                'england-at-euros-2024-final-23'
+            ]
+        },
+        {layout: 'Spacer'},
+        {
+            layout: 'OneLandscapeOnePortrait',
+            photos: ['england-at-euros-2024-final-25', 'pride-balloon']
+        }
     ]
 };
