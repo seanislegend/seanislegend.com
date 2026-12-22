@@ -377,8 +377,9 @@ export const layouts: Record<string, PhotoBlock[]> = {
     ],
     'pellicle-magazine-issue-1-joy': [
         {layout: 'OnePortraitTwoLandscape', photos: [2, 1, 0]},
-        {layout: 'ThreeInARow', photos: [10, 7, 11]},
         {layout: 'ContentSection', sections: [0]},
+        {layout: 'ThreeInARow', photos: [10, 7, 11]},
+        {layout: 'Spacer'},
         {layout: 'TwoPortraitTwoLandscape', photos: [5, 8, 9, 4]},
         {layout: 'ContentSection', sections: [1]}
     ],
