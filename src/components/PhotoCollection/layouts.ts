@@ -375,6 +375,13 @@ export const layouts: Record<string, PhotoBlock[]> = {
         {layout: 'Spacer'},
         {layout: 'FourInARow', photos: [4, 1, 2, 3]}
     ],
+    'pellicle-magazine-issue-1-joy': [
+        {layout: 'OnePortraitTwoLandscape', photos: [2, 1, 0]},
+        {layout: 'ThreeInARow', photos: [10, 7, 11]},
+        {layout: 'ContentSection', sections: [0]},
+        {layout: 'TwoPortraitTwoLandscape', photos: [5, 8, 9, 4]},
+        {layout: 'ContentSection', sections: [1]}
+    ],
     porto: [
         {layout: 'LandscapeOneBigTwoMedium', photos: [3, 2, 0], props: {reverse: true}},
         {layout: 'TwoInARowWithPadding', photos: [4, 5]},
