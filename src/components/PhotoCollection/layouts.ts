@@ -564,5 +564,223 @@ export const tagLayouts: Record<string, TagLayoutBlock[]> = {
                 'blackfriars-tavern-exterior-lacons-sign'
             ]
         }
+    ],
+    'portrait-photography': [
+        {
+            layout: 'ThreeInARow',
+            photos: ['david-bruce-portrait-2', 'tom-richard-george-jenkinson', 'barney-still-2']
+        },
+        {layout: 'Spacer'},
+        {
+            layout: 'ThreeInARowWithPadding',
+            photos: ['brother-martin-and-chicken', 'barney-portrait-2', 'portait-jack-2']
+        },
+        {
+            layout: 'ThreeInARowWithPadding',
+            photos: [
+                'jakob-grant-head-chef-the-prince',
+                'brother-martin-new-pots',
+                'garden-volunteer-2'
+            ]
+        },
+        {layout: 'Spacer'},
+        {
+            layout: 'LandscapeOneBigTwoMedium',
+            photos: ['aurel-and-his-hops', 'hamish', 'beak-brewers']
+        },
+        {layout: 'Spacer'},
+        {
+            layout: 'FourInARow',
+            photos: [
+                'exterior-portrait-jack',
+                'david-bruce-portrait',
+                'thornbridge-garrett-oliver-kings-arms',
+                'john-and-his-tractor',
+                'hamish-and-chris'
+            ]
+        },
+        {
+            layout: 'FourInARow',
+            photos: [
+                'prize-old-ale-pour-2',
+                'barney-orchard-tasting',
+                'head-brewer-owner-nightjar-brewery',
+                'management-fox-and-goose-pub',
+                'hamish-and-chris'
+            ]
+        },
+        {layout: 'Spacer'},
+        {
+            layout: 'TwoPortraitTwoLandscape',
+            photos: ['head-brewer-dave', 'volunteer', 'hamish-3', 'barney-eau-de-vie-tasting']
+        },
+        {layout: 'Spacer'},
+        {
+            layout: 'ThreeInARow',
+            photos: ['paul-wood', 'chris', 'exterior-will']
+        },
+        {layout: 'Spacer'},
+        {
+            layout: 'TwoPortraitOneLandscapeWithPadding',
+            photos: ['hebden-bridge-veg-worker', 'kill-the-bill', 'bride']
+        }
+    ],
+    'beer-photography': [
+        {
+            layout: 'ThreeInARow',
+            photos: [
+                'five-points-beer-poking',
+                'pilsner-urquell-unfiltered-from-barrel',
+                'high-pour'
+            ]
+        },
+        {layout: 'Spacer'},
+        {
+            layout: 'LandscapeOneBigTwoMedium',
+            photos: ['pint-on-the-shelf', 'pembury-tavern-porter', 'pint-on-the-bar'],
+            props: {reverse: true}
+        },
+        {layout: 'TwoInARow', photos: ['thornbridge-strong-dark-mild', 'auld-shillelagh-guinness']},
+        {layout: 'Spacer'},
+        {
+            layout: 'FourInARow',
+            photos: [
+                'a-pint-of-lager',
+                'high-pour-foam-2',
+                'augustiner-helles-on-draught-at-the-kings-arms',
+                'tynt-meadow-trappist-ale'
+            ]
+        },
+        {layout: 'Spacer'},
+        {
+            layout: 'ThreeInARow',
+            photos: ['cask-pint-3-2', 'low-pressure-stout-pour', 'walthamstow-beer-project-pint']
+        },
+        {layout: 'Spacer'},
+        {
+            layout: 'ThreeInARow',
+            photos: ['macintosh-pint-on-bar', 'macintosh-pouring-pint-2', 'macintosh-pint']
+        },
+        {layout: 'Spacer'},
+        {
+            layout: 'OnePortraitTwoLandscape',
+            photos: [
+                'garrett-oliver-pouring-a-strong-dark-mild',
+                'pint-fox-and-goose-pub',
+                'gravity-pour-will'
+            ]
+        },
+        {layout: 'Spacer'},
+        {
+            layout: 'OnePortraitSmallTwoLandscapeMedium',
+            photos: ['pouring-a-pilsner', 'pouring-pilsners', 'prague-pints']
+        },
+        {layout: 'Spacer'},
+        {
+            layout: 'LandscapeTwoBigFourSmall',
+            photos: [
+                'uppers-and-downers',
+                'stout-pint',
+                'iron-pier-pints',
+                'pints-of-bitter',
+                'harvest-ale-1996-vintage',
+                'pint-fox-and-goose-pub-2'
+            ]
+        },
+        {layout: 'Spacer'},
+        {
+            layout: 'TwoPortraitOneLandscapeWithPadding',
+            photos: [
+                'walthamstow-beer-project-pint-2',
+                'transmission-ipa',
+                'five-points-iron-pier-pint'
+            ]
+        }
+    ],
+    'brewery-photography': [
+        {
+            layout: 'ThreeInARow',
+            photos: ['beak-mashing-out-3', 'fermentation-tanks', 'walthamstow-beer-project-hopping']
+        },
+        {layout: 'Spacer'},
+        {
+            layout: 'ThreeInARowWithPadding',
+            photos: ['iron-pier-mashing-out-2', 'five-points-green-hop-plume', 'beak-mashing-out']
+        },
+        {layout: 'Spacer'},
+        {
+            layout: 'TwoInARow',
+            photos: ['brewer-ally-digging-out-mash', 'head-brewer-dave-cleaning-casks']
+        },
+        {
+            layout: 'ThreeInARow',
+            photos: ['brewer-ally-mashing-in-2', 'milling-2', 'brewery-courtyard']
+        },
+        {layout: 'Spacer'},
+        {
+            layout: 'TwoInARow',
+            photos: ['iron-pier-hops-in-kettle', 'five-points-hopping-3']
+        },
+        {layout: 'Spacer'},
+        {
+            layout: 'LandscapeTwoBigFourSmall',
+            photos: [
+                'cask-room',
+                'epochal-brewery-barrels',
+                'casks',
+                'cask-store',
+                'spent-malt-cart',
+                'brewery-yard-casks'
+            ]
+        },
+        {layout: 'Spacer'},
+        {
+            layout: 'TwoPortraitOneLandscapeWithPadding',
+            photos: [
+                'vocation-brewery-5',
+                'looking-into-vocation-brewery-canning-room',
+                'vocation-brewery-3'
+            ]
+        },
+        {layout: 'Spacer'},
+        {
+            layout: 'FourInARow',
+            photos: [
+                'bottling-line-little-valley-brewery',
+                'bottling-line-bottles',
+                'bottling-line-packing',
+                'tank-pipes'
+            ]
+        },
+        {layout: 'Spacer'},
+        {
+            layout: 'OnePortraitTwoTopAndBottomLandscape',
+            photos: [
+                'sven-hartmann-4',
+                'harveys-brewery-on-film',
+                'drayman-scott-picking-up-deliveries'
+            ]
+        },
+        {layout: 'Spacer'},
+        {
+            layout: 'ThreeInARow',
+            photos: ['brewhouse-2', 'fermentation-room-steam', 'rubbing-hops']
+        },
+        {layout: 'Spacer'},
+        {
+            layout: 'LandscapeOneBigTwoMedium',
+            photos: ['meantime-brewery-kit-2', 'meantime-brewery-kit-3', 'brewhouse'],
+            props: {reverse: true}
+        },
+        {layout: 'Spacer'},
+        {
+            layout: 'FourInARow',
+            photos: [
+                'iron-pier-mashing-out',
+                'epochal-brewery',
+                'father-mateusz-malt-room',
+                'distillery-equipment-4'
+            ]
+        }
     ]
 };
