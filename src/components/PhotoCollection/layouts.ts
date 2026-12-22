@@ -288,14 +288,15 @@ export const layouts: Record<string, PhotoBlock[]> = {
     ],
     home: [
         {layout: 'GreenHopFeaturedOneLandScapeTwoPortrait', photos: [56, 62, 8]},
-        {layout: 'FourInARow', photos: [65, 51, 6, 60], props: {className: 'hidden md:grid'}},
         {layout: 'Spacer'},
-        {layout: 'LandscapeTwoBigFourSmall', photos: [46, 58, 11, 63, 52, 26]},
+        {layout: 'FourInARow', photos: [65, 51, 60, 6]},
         {layout: 'Spacer'},
-        {layout: 'TwoInARow', photos: [66, 31]},
-        {layout: 'FourInARow', photos: [53, 2, 45, 10]},
+        {layout: 'ThreeInARow', photos: [67, 58, 46]},
+        {layout: 'TwoPortraitOneLandscapeWithPadding', photos: [41, 28, 26]},
+        {layout: 'ThreeInARow', photos: [66, 64, 52]},
         {layout: 'Spacer'},
-        {layout: 'LandscapeTwoBigFourSmall', photos: [29, 16, 22, 13, 3, 0]}
+        {layout: 'FourInARow', photos: [72, 69, 71, 68]}
+        // {layout: 'LandscapeTwoBigFourSmall', photos: [29, 16, 22, 13, 3, 0]}
     ],
     'hukins-hops-annual-hop-harvest': [
         {layout: 'LandscapeOneBigTwoMedium', photos: [0, 1, 8]},
@@ -643,6 +644,15 @@ export const tagLayouts: Record<string, TagLayoutBlock[]> = {
         {layout: 'TwoInARow', photos: ['thornbridge-strong-dark-mild', 'auld-shillelagh-guinness']},
         {layout: 'Spacer'},
         {
+            layout: 'ThreeInARow',
+            photos: [
+                'woodshedding-beer-hall-bitter',
+                'low-pressure-stout-pour',
+                'woodshedding-pint-on-the-bar'
+            ]
+        },
+        {layout: 'Spacer'},
+        {
             layout: 'FourInARow',
             photos: [
                 'a-pint-of-lager',
@@ -650,11 +660,6 @@ export const tagLayouts: Record<string, TagLayoutBlock[]> = {
                 'augustiner-helles-on-draught-at-the-kings-arms',
                 'tynt-meadow-trappist-ale'
             ]
-        },
-        {layout: 'Spacer'},
-        {
-            layout: 'ThreeInARow',
-            photos: ['cask-pint-3-2', 'low-pressure-stout-pour', 'walthamstow-beer-project-pint']
         },
         {layout: 'Spacer'},
         {
