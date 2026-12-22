@@ -707,6 +707,10 @@ export const tagLayouts: Record<string, TagLayoutBlock[]> = {
             layout: 'ThreeInARow',
             photos: ['beak-mashing-out-3', 'fermentation-tanks', 'walthamstow-beer-project-hopping']
         },
+        {
+            layout: 'TwoInARow',
+            photos: ['lacons-brewery-exterior', 'brewery-gate']
+        },
         {layout: 'Spacer'},
         {
             layout: 'ThreeInARowWithPadding',
